@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The web site </title>
+  <link href="style.css" rel="stylesheet" type="text/css" media="all">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet">
+
+  <link href="globals.css" rel="stylesheet" type="text/css" media="all">
+
+  <link href="photo_extra.css" rel="stylesheet" type="text/css" media="all">
+  <link href="photos.css" rel="stylesheet" type="text/css" media="all">
+  <script src="photomanagement.js"></script>
+</head>
+
+<body>
+
+
+  <!--note to self: scrollable page-->
+
+  <div class="top-nav">
+
+
+    <button class="omoributton" style="margin-top: 10px; margin-left: 10px;"
+      onclick="window.location.href='index.html'">
+      ← Go home
+    </button>
+
+
+    <div style="position: absolute; right:10%; top: 5px;
+        display: flex; flex-direction: row; gap: 6px; align-items: flex-end;">
+
+      <span class="omorifont" style="font-size: 36px; margin-right: 5px">Navigation</span>
+
+      <button class="omoributton squori" onclick="trybackward()">
+        S
+        <img src="small/hand_backward.png">
+      </button>
+
+      <button class="omoributton squori" onclick="tryforward()">
+        F
+        <img src="small/hand_forward.png">
+      </button>
+    </div>
+  </div>
+
+
+
+
+  <br>
+
+
+  <div class="center">
+    <div class="book-wrapper">
+      <div class="tabs">
+        <button class="tableofcontents" onclick="window.location.href='photobook.html?page=0';">❦</button>
+      </div>
+
+      <div class="book">
+
+        <div id="page1">
+
+          <div class="photo desc">
+
+            <div>
+              <span class="head">04/01/2009</span>
+              <img data-src="photos/selfieish.jpeg">
+
+              <span class="sub">Sample imagee</span>
+            </div>
+          </div>
+
+        </div>
+        <div id="page2">
+
+          <div style="font-family: monospace">
+            <div style="display: flex; gap: 10px; align-items: center; margin: 10px 0; margin-bottom: 20px;">
+              <h1 style="margin: 0">photographs</h1>
+              <span style="background-color: skyblue; color: white; padding: 0 6px; border-radius: 4px;">
+                Now with video technology!
+              </span>
+            </div>
+            <p style="margin-top: 0px">Welcome to my archive of events !! The order of the albums are by the date I took
+              the pictures, not the date I put them in.
+
+              <br><br>
+              Instead of loading every image all at once to crash your browser, I did a thing so that hopefully it only
+              loads <b>one page at a time.</b> Lazy loading. Also, you can get a better look at the picture by clicking
+              on it.
+
+          </div>
+
+          <div class="blog-nav">
+
+            <div class="blog-item">
+              <span class="head">2023-4--</span>
+              <a class="topic" href="photobook.html?page=0">Miscellaneous</a>
+              <span class="head">30</span>
+            </div>
+
+            <div class="blog-item"></div>
+            <div class="blog-item">
+              <span>
+                <span style="font-family: Arial">☆</span>
+                Specific category
+                <span style="font-family: Arial">☆</span>
+              </span>
+            </div>
+
+            <div class="blog-item">
+              <span class="head">2013----</span>
+              <a class="topic" href="photobook.html?page=0">Toy camera</a>
+              <span class="head">not yet</span>
+            </div>
+
+            <div class="blog-item">
+              <span class="head">2023-5--</span>
+              <a class="topic" href="photobook.html?page=0">Washington, DC</a>
+              <span class="head">not yet</span>
+            </div>
+
+            <div class="blog-item">
+              <span class="head">2023-12--</span>
+              <a class="topic" href="photobook.html?page=0">Las Vegas</a>
+              <span class="head">not yet</span>
+            </div>
+
+            <div class="blog-item">
+              <span class="head">2024-6--</span>
+              <a class="topic" href="photobook.html?page=1">Japan, China, Taiwan</a>
+              <span class="head">1</span>
+            </div>
+
+            <div class="blog-item">
+              <span class="head">2025-6--</span>
+              <a class="topic" href="photobook.html?page=0">San Diego</a>
+              <span class="head">not yet</span>
+            </div>
+
+            <div class="blog-item"></div>
+            <div class="blog-item"></div>
+            <div class="blog-item"></div>
+            <div class="blog-item"></div>
+            <div class="blog-item"></div>
+            <div class="blog-item"></div>
+            <div class="blog-item"></div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!--
+
+    onload: 
+    
+    just directly and simply go to the ?page=n url (and then, like it does the whole thing of finding the images to load.)
+
+    This is uh.. im gonna have a bunch of divs with "book", 
+
+    and sequence the page numbers on the corner of all them.
+
+    and only show the page number of the one that is getting fetched.
+    
+
+    then on click (of the buttons)
+    and change the images to load when they are active. 
+    "goto" that page when it is clicked, and UPDATE history.pushstate.
+    -->
+
+      <div class="book">
+
+        <div id="page1">
+          <center>
+            <h1>Japan trip</h1>
+          </center>
+
+          <p>Summer of 2024, a round trip around asia, part 2. We went to Japan for a week with some family friends :)
+          </p>
+
+          <div class="date">June 18th, 2024</div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/rain.jpeg">
+
+              <span class="sub">A pretty rain view</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/goldentemple.jpeg">
+
+              <span class="sub">Kinkakujicho temple</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/kitanoshrine.jpeg">
+
+              <span class="sub">Kitano Tenmangu Shrine</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/mochi.jpeg">
+
+              <span class="sub">a mochi :)</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/soup.jpeg">
+
+              <span class="sub">I had soup!!! They had this little curtain
+                that they would draw up to give you the soup.</span>
+            </div>
+          </div>
+
+
+        </div>
+
+
+        <div id="page2">
+
+          <div class="date">June 19th, 2024</div>
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/candy.jpeg">
+
+              <span class="sub">yummy crystal candy</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/pillars.jpeg">
+
+              <span class="sub">Vermilion torii gates in Kyoto. Reallly long trail</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/mountainkitty.jpeg">
+
+              <span class="sub">kitty with a mustache</span>
+            </div>
+          </div>
+
+        </div>
+
+
+      </div>
+
+
+      <div class="book">
+
+        <div id="page1">
+
+          <div class="date">June 20th, 2024</div>
+          <div class="photo desc">
+            <div>
+
+              <img data-src="photos/japan/daytime-view.jpeg">
+
+              <span class="sub">The view from Tokyo Skytree, in Oshiage. It has really cool internal architecture.
+              </span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+
+              <img data-src="photos/japan/view.jpeg">
+
+              <span class="sub">The view, but at night!</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+
+              <img data-src="photos/japan/insidetower.jpeg">
+
+              <span class="sub">The view inside.</span>
+            </div>
+          </div>
+
+
+        </div>
+
+        <div id="page2">
+          <div class="date">June 21st, 2024</div>
+
+          <div class="photo desc">
+            <div>
+
+              <img data-src="photos/japan/treeswalk.jpeg">
+
+              <span class="sub">We went on a hike. I think it rained later that day too. Pretty
+                relaxing though!</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+
+              <img data-src="photos/japan/rainpavement.jpeg">
+
+              <span class="sub">Really warm rain on the pavement after our walk. We were sitting in a square, I don't
+                remember which it was. </span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+
+              <img data-src="photos/japan/nintendostore.jpeg">
+
+              <span class="sub">Nintendo store</span>
+            </div>
+          </div>
+
+
+          <div class="photo desc">
+            <div>
+
+              <img data-src="photos/japan/nintendostoremew.jpeg">
+
+              <span class="sub">Nintendo store, big mew</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+
+              <img data-src="photos/japan/nintendostoreplush.jpeg">
+
+              <span class="sub">Nintendo store, funny</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="book">
+
+        <div id="page1">
+
+          <div class="date">June 22nd, 2024</div>
+
+
+          <div class="photo desc">
+            <div>
+
+              <video controls="controls" name="monorail" height="200px">
+                <source data-src="photos/japan/monorail.mov">
+              </video>
+
+              <span class="sub">Took the monorail to the beachside. I remember getting some nice chips snack at the 7-11
+                too, the snacks at these 7-11s are peak</span>
+            </div>
+          </div>
+
+
+
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/tram.jpeg">
+
+              <span class="sub">I got a pic of this tram! There was a beach, too</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/japan/flowers.jpeg">
+
+              <span class="sub">Hydrangea! I wonder how they could control the
+                soil PH to create those colors.</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <video controls="controls" name="catdisplay" height="200px">
+                <source data-src="photos/japan/catdisplay.mov">
+              </video>
+
+              <span class="sub">Shinjuku, the famous 3D display thingy</span>
+            </div>
+          </div>
+
+
+
+        </div>
+
+        <div id="page2">
+
+          <div class="photo desc">
+            <div>
+              <video controls="controls" name="ship" height="200px">
+                <source data-src="photos/japan/ship.mov">
+              </video>
+
+              <span class="sub">Ship</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <video controls="controls" name="plane" height="200px">
+                <source data-src="photos/japan/plane.mov">
+              </video>
+
+              <span class="sub">Family guy on the plane</span>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+
+
+
+    </div>
+  </div>
+
+
+</body>
+
+</html>
