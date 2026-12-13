@@ -1,5 +1,5 @@
 const MS_PER_DAY = 86400000;
-const REPO = 'makrcat/site';
+const REPO = 'makrcat/ATC';
 
 const startOfDay = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const setText = (id, text) => {

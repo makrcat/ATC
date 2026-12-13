@@ -27,7 +27,7 @@ function loadfindpage(pageInt) {
 
     for (let i = 0; i < pagesets.length; i++) {
         if (i == pageInt) {
-            pagesets[i].style.display = ""; // default
+            pagesets[i].style.display = "flex";
             loadPageImages(pagesets[i]);
         } else {
             pagesets[i].style.display = "none";
@@ -64,9 +64,17 @@ function updateURL(page) {
     history.replaceState(null, "", newUrl);
 }
 
+function updateButtons() {
+    const back = document.getElementById("back");
+    const forward = document.getElementById("forward");
+    back.style.filter = pageInt <= 0 ? "saturate(0)" : "";
+    forward.style.filter = pageInt >= pagesets.length - 1 ? "saturate(0)" : "";
+}
+
 function replacePage(r, n) {
     pagesets[r].style.display = "none";
-    pagesets[n].style.display = "";
+    pagesets[n].style.display = "flex";
+
 
     loadPageImages(pagesets[n]);
 }
@@ -76,6 +84,7 @@ function tryforward() {
         replacePage(pageInt, pageInt + 1);
         pageInt++;
         updateURL(pageInt);
+        updateButtons();
     }
 }
 
@@ -84,12 +93,14 @@ function trybackward() {
         replacePage(pageInt, pageInt - 1);
         pageInt--;
         updateURL(pageInt);
+        updateButtons();
     }
 }
 
-window.onload = function () {
+document.addEventListener('DOMContentLoaded', () => {
     loadfindpage(pageInt);
-}
+    updateButtons();
+});
 
 function loadPageImages(bookpagesetEL) {
     const imgs = bookpagesetEL.querySelectorAll("img[data-src]");

@@ -5,7 +5,32 @@
   src: url(font/OMORI_GAME2.ttf);
 }
 
+p {
+  font-family: monospace;
 
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    url("assets/photobook/Dreamworld_polaroidBG_FA.webp"),
+    url("assets/photobook/Dreamworld_polaroidBG_FA_day.webp");
+    
+  background-position: bottom left, top left;
+  background-repeat: repeat-x, repeat;
+  image-rendering: pixelated;
+}
+
+.topleft {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
 
 .photo {
   width: 220px;
@@ -24,6 +49,18 @@
   overflow-x: clip;
 }
 
+.filler {
+  font-family: monospace;
+  width: 220px;
+  height: 264px;
+  padding: 10px 10px 35px 10px;
+  display: inline-block;
+  position: relative;
+
+  overflow-y: scroll;
+  overflow-x: clip;
+}
+
 h1 {
   margin-bottom: 10px;
 }
@@ -34,25 +71,28 @@ h1 {
   font-family: omorifont, Arial;
 }
 
+.middle {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
 button.tableofcontents {
-  border-radius: 50px 0 0 50px;
-  border: 0;
+  position: absolute;
+  top: 10px;
+  left: -50px;
+  width: 70px;
+  border-radius: 888px 0 0 888px ;
+  border: none;
   padding: 12px;
   padding-left: 16px;
 
   font-size: 24px;
-  padding-right: 24px;
+  padding-right: 30px;
 
-  background-image: linear-gradient(to right, rgba(0, 128, 128, 0.2), 
-   rgba(0, 128, 128, 0.4), teal);
+  background-image: linear-gradient(to right, lightblue, skyblue);
   cursor: pointer;
 
   color: rgb(0, 63, 63);
-  transition: 0.25s linear;
-}
-
-button.tableofcontents:hover {
-  transform: translateX(-10px);
 }
 
 
@@ -128,7 +168,7 @@ a:visited {
   padding: 10px 10px 10px 10px;
   /* extraaaa padding on bottom */
   margin-bottom: 10px;
-  margin-left: 10px;
+  margin-right: 10px;
 }
 
 .photo span {
@@ -151,7 +191,7 @@ a:visited {
 
 .date {
   font-family: courier;
-  background-color: lightblue;
+  background-color: skyblue;
   margin: auto;
   color: white;
   width: fit-content;
@@ -172,26 +212,33 @@ a:visited {
     border-bottom: 1px solid black; z-index: 999999999;
 }
 
-.book {
-  border: 2px solid lightblue;
+.book, .book-a {
+  /*border: 2px solid lightblue;*/
+  border: 2px solid darkslateblue;
   height: 650px;
   width: 1100px;
 
-  display: flex;
+  display: none;
   flex-direction: row;
 
   z-index: 11000;
   position: relative;
+  
 }
 
 .center {
-  width: 100%;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
   display: flex;
+  align-items: center;
   justify-content: center;
 }
 
 #page1 {
-  border-right: 1px dashed lightblue;
+  border-right: 1px dashed skyblue;
   background: rgb(244, 248, 250);
 }
 
@@ -203,8 +250,14 @@ a:visited {
   overflow: scroll;
 }
 
+#page2 {
+  background: white;
+}
+
 
 .omoributton {
+  z-index: 999;
+  cursor: pointer;
   position: relative;
   background: black;
   color: white;
@@ -214,8 +267,16 @@ a:visited {
   padding: 5px 8px 4px;
   margin: 4px;
 
-  outline: 1px solid black;
-  outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 4px black;
+}
+
+.omoributton:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 5px black;
 }
 
 .omoributton:focus-visible {
@@ -234,7 +295,8 @@ a:visited {
 .page-index-marker {
   margin-right: 16px;
   margin-bottom: 4px;
-
+  color: black;
+  z-index: 999;
   font-size: 28px;
   font-family: omorifont, Arial;
 }
@@ -243,15 +305,6 @@ a:visited {
   position: relative;
   width: fit-content;
 }
-
-.tabs {
-  position: absolute;
-  right: 100%;
-  top: 20px;
-  width: 40px;
-  height: 400px;
-}
-
 
 
 .photo img {
@@ -301,4 +354,10 @@ dialog.lightbox img {
 
 .photo:focus {
   outline: none;
+}
+
+.footer {
+  background: black;
+  width: 100%;
+  height: 30px;
 }

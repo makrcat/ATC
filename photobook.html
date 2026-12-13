@@ -21,46 +21,25 @@
 
 <body>
 
-
-  <!--note to self: scrollable page-->
-
-  <div class="top-nav">
-
-
-    <button class="omoributton" style="margin-top: 10px; margin-left: 10px;"
-      onclick="window.location.href='index.html'">
-      ← Go home
-    </button>
-
-
-    <div style="position: absolute; right:10%; top: 5px;
-        display: flex; flex-direction: row; gap: 6px; align-items: flex-end;">
-
-      <span class="omorifont" style="font-size: 36px; margin-right: 5px">Navigation</span>
-
-      <button class="omoributton squori" onclick="trybackward()">
-        S
-        <img src="small/hand_backward.png">
-      </button>
-
-      <button class="omoributton squori" onclick="tryforward()">
-        F
-        <img src="small/hand_forward.png">
-      </button>
-    </div>
-  </div>
-
-
-
-
-  <br>
+  <button class="omoributton topleft" onclick="window.location.href='index.html'">
+    ← Go home
+  </button>
 
 
   <div class="center">
     <div class="book-wrapper">
-      <div class="tabs">
-        <button class="tableofcontents" onclick="window.location.href='photobook.html?page=0';">❦</button>
-      </div>
+      <button class="omoributton squori middle" onclick="trybackward()" style="position: absolute; left: -70px">
+        S
+        <img id="back" src="small/hand_backward.png">
+      </button>
+
+      <button class="omoributton squori middle" onclick="tryforward()" style="position: absolute; right: -70px">
+        F
+        <img id="forward" src="small/hand_forward.png">
+      </button>
+
+
+      <button class="tableofcontents" onclick="window.location.href='photobook.html?page=0';">❦</button>
 
       <div class="book">
 
@@ -69,7 +48,6 @@
           <div class="photo desc">
 
             <div>
-              <span class="head">04/01/2009</span>
               <img data-src="photos/selfieish.jpeg">
 
               <span class="sub">Sample imagee</span>
@@ -126,9 +104,9 @@
             </div>
 
             <div class="blog-item">
-              <span class="head">2023-12--</span>
+              <span class="head">2023-12-24</span>
               <a class="topic" href="photobook.html?page=0">Las Vegas</a>
-              <span class="head">not yet</span>
+              <span class="head">1</span>
             </div>
 
             <div class="blog-item">
@@ -174,6 +152,472 @@
     and change the images to load when they are active. 
     "goto" that page when it is clicked, and UPDATE history.pushstate.
     -->
+
+
+      <div class="book">
+
+        <div id="page1">
+          <center>
+            <h1>Las Vegas (2023)</h1>
+          </center>
+
+          <p>We went to Las Vegas with some friends in december of 2023 for Christmas. This trip spans these locations: the general Bellagio/Cosmopolitan area, the sphere, the venetian, other hotels with walkways, and also (MILD SPOILERS) the Omega Mart! 
+            
+            <br><br>Featuring the squirmel, the creature which I had an obsession with during the time.
+          </p>
+
+          <div class="date">Dec 23rd, 2023</div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/01airplane.jpeg">
+
+              <span class="sub">Squirmel and airplane. <br>This is a squirmel.</span>
+            </div>
+          </div>
+
+        </div>
+
+
+        <div id="page2">
+          <p>Alright, first destination (of pictures)! This is what google calls the Bellagio Conservatory & Botanical Gardens, anyways, there were these huge walkways with plants and flowers and decorations. Very christmassy.</p>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/02bellagio.jpeg">
+
+              <span class="sub">Cool fountain.</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/03bellagio.jpeg">
+
+              <span class="sub">Nutcracker</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/04bellagio.jpeg">
+
+              <span class="sub">Lobby of the Bellagio hotel. This is called the <em>Fiori di Como</em> apparently.</span>
+            </div>
+          </div>
+
+
+          
+        </div>
+
+
+      </div>
+
+
+
+
+      <div class="book">
+
+        <div id="page1">
+       
+           <p>Here's the outside of the Bellagio hotel area. This night was so cool :D</p>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/06lake.jpeg">
+
+              <span class="sub">Just a lake pic.</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/07lake.jpeg">
+
+              <span class="sub">Lake pic, but better...</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+             <img data-src="photos/lasvegas/05bellagio.jpeg">
+
+              <span class="sub">Woah!</span>
+            </div>
+          </div>
+
+
+          <div class="photo desc">
+            <div>
+              <video controls="controls" name="lake" height="200px">
+                <source data-src="photos/lasvegas/08lake.mov">
+              </video>
+
+              <span class="sub">Hey now isn't that something!</span>
+            </div>
+          </div>
+
+        </div>
+
+
+        <div id="page2">
+
+          <div class="photo desc">
+            <div>
+             <img data-src="photos/lasvegas/09cosmopolitan.jpeg">
+
+              <span class="sub">The lobby of the cosmopolitan. Pretty!</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+             <img data-src="photos/lasvegas/10cosmopolitan.jpeg">
+
+              <span class="sub">In the hotel. Good time to draw a squirmel!</span>
+            </div>
+          </div>
+
+          <div class="date">Dec 24th, 2023</div>
+
+          <div class="photo desc">
+            <div>
+             <img data-src="photos/lasvegas/11cosmopolitan.jpeg">
+
+              <span class="sub">Good morning! some kinda burger. It was alright.</span>
+            </div>
+          </div>
+
+          <div class="filler">
+            Next is the sphere!
+          </div>
+
+         
+          
+        </div>
+
+
+      </div>
+
+
+      <div class="book">
+
+        <div id="page1">
+
+          <center><p>Inside the sphere - Atrium</p></center>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/12sphere.jpeg">
+
+              <span class="sub">AI robot with motion sensors that answers questions.</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/13sphere.jpeg">
+
+              <span class="sub">Long lines. Food/merchandise? It was a waiting area.</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/14sphere.jpeg">
+
+              <span class="sub">Inside!</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/31sphere.jpeg">
+
+              <span class="sub">It's earth-chan</span>
+            </div>
+          </div>
+
+
+        
+
+        </div>
+
+
+        <div id="page2">
+
+          <div class="photo desc">
+            <div>
+              <video controls="controls" name="lake" height="200px">
+                <source data-src="photos/lasvegas/32sphere.mov">
+              </video>
+
+              <span class="sub">Short rec</span>
+            </div>
+          </div>
+
+         <div class="filler">
+            Stairs were super steep. Short recording because it's a bit rude to keep recording in there. Very cool drone footage :D
+            <br><br>
+            So that's the inside! <br><br>Then we went to the venetian, which is a mall with a quarter-mile-long canal of water!!! And an interesting ceiling.
+          </div>
+
+          <center><p>The Venetian</p></center>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/16venetian.jpeg">
+
+              <span class="sub">Am I in the Truman show now?</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/15venetian.jpeg">
+
+              <span class="sub">F o o d</span>
+            </div>
+          </div>
+          
+        </div>
+
+
+      </div>
+
+      <div class="book">
+        <div id="page1">
+
+
+          <p>So then we walked out of there, into another hotel-with-much-stuff-added. This one is called Wynn, and there was definitely a shopping mall in it somewhere.</p>
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/17wynn.jpeg">
+
+              <span class="sub">Another cool fountain. Lots of those here.</span>
+            </div>
+          </div>
+
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/18wynn.jpeg">
+
+              <span class="sub">Glamour!</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/19wynn.jpeg">
+
+              <span class="sub">Trees and floral displays! The guy on the right is a friend haha</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/20wynn.jpeg">
+
+              <span class="sub">Worm on a tree</span>
+            </div>
+          </div>
+
+
+        </div>
+
+
+        <div id="page2">
+
+          <div class="date">December 25th, 2024</div>
+
+          <p>Merry Christmas! Today we're going to Omega Mart, which is a very normal supermarket. Next page sort of has spoilers of the "story" so CONSIDER THIS THE WARNING</p>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/21omega.jpeg">
+
+              <span class="sub">Area51</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/212omega.jpeg">
+
+              <span class="sub">Just add water!</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/211omega.jpeg">
+
+              <span class="sub">A need</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/213omega.jpeg">
+
+              <span class="sub">Yay</span>
+            </div>
+          </div>
+
+        </div>
+      </div>  
+
+      <div class="book">
+        <div id="page1">
+          <p>Anyway, here's more wack stuff.</p>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/26omega.jpeg">
+
+              <span class="sub">Slurp</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/25omega.jpeg">
+
+              <span class="sub">Clippy is that you?</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/22omega.jpeg">
+
+              <span class="sub">Reality warping...</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/23omega.jpeg">
+
+              <span class="sub">The floor of another dimension!</span>
+            </div>
+          </div>
+          
+        </div>
+
+        <div id="page2">
+          <p>///</p>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/41omega.jpeg">
+
+              <span class="sub">Monolith village.</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/42omega.jpeg">
+
+              <span class="sub">Worm goes exploring</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <video controls="controls" name="lake" height="200px">
+                <source data-src="photos/lasvegas/43omega.mov">
+              </video>
+
+
+              <span class="sub">Human Element Acquisition</span>
+            </div>
+          </div>
+          
+          
+          
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/45omega.jpeg">
+
+              <span class="sub">Lazer room where you hear voices!</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+
+
+      <div class="book">
+        <div id="page1">
+          <div class="date">December 26th, 2024</div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/27newyorknewyork.jpeg">
+
+              <span class="sub">New York, New York, <br>Las Vegas</span>
+            </div>
+          </div>
+
+          <div class="filler">
+            The New York-New York hotel in Las Vegas is built to look like New York, and also has a giant <b>roller coaster</b> going around the top. I did not go on it. You go over 67 mph!
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/28luxor.jpeg">
+
+              <span class="sub">Luxor getting turned into a giant dorito.</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/29macwho.jpeg">
+
+              <span class="sub">Who runs public LED displays on MacOS??</span>
+            </div>
+          </div>
+          
+        </div>
+
+        <div id="page2">
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/cocacola.jpeg">
+
+              <span class="sub">Coca cola tasting!</span>
+            </div>
+          </div>
+
+          <div class="photo desc">
+            <div>
+              <img data-src="photos/lasvegas/30hkshop.jpeg">
+
+              <span class="sub">We went to the hello kitty cafe, got a pretty average lemonade.</span>
+            </div>
+          </div>
+
+          <p>The hello kitty cafe line took AGES to get through. So after that, we went back to the hotel and called it a day. This trip felt a lot longer than four days, for sure. Would go again :D</p>
+
+        </div>
+      </div>
+
+
+
+
+
+
+
+
+
+
+      <!--Japan-->
 
       <div class="book">
 
@@ -442,6 +886,23 @@
 
     </div>
   </div>
+
+
+  <div class="book-a" style="position: absolute;  
+  display: flex; top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  z-index: -1;">
+
+    <div id="page1">
+    </div>
+
+    <div id="page2">
+    </div>
+  </div>
+
 
 
 </body>
