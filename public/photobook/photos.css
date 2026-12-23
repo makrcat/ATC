@@ -1,0 +1,366 @@
+
+
+@font-face {
+  font-family: omorifont;
+  src: url(../font/OMORI_GAME2.ttf);
+}
+
+p {
+  font-family: monospace;
+
+}
+
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image:
+    url("./../assets/photobook/Dreamworld_polaroidBG_FA.webp"),
+    url("./../assets/photobook/Dreamworld_polaroidBG_FA_day.webp");
+    
+  background-position: bottom left, top left;
+  background-repeat: repeat-x, repeat;
+  image-rendering: pixelated;
+}
+
+.topleft {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+}
+
+.photo {
+  width: 220px;
+  height: 264px;
+  padding: 10px 10px 35px 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  display: inline-block;
+  text-align: center;
+  border-radius: 4px;
+  border: 1px solid lightgray;
+
+  background-image: linear-gradient(to bottom right, white, rgb(236, 236, 236));
+  position: relative;
+
+  overflow-y: scroll;
+  overflow-x: clip;
+}
+
+.filler {
+  font-family: monospace;
+  width: 220px;
+  height: 264px;
+  padding: 10px 10px 35px 10px;
+  display: inline-block;
+  position: relative;
+
+  overflow-y: scroll;
+  overflow-x: clip;
+}
+
+h1 {
+  padding: 0;
+  margin: 10px;
+  margin-bottom: 20px;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+
+
+.omorifont {
+  font-family: omorifont, Arial;
+}
+
+.middle {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+button.tableofcontents {
+  position: absolute;
+  top: 10px;
+  left: -50px;
+  width: 70px;
+  border-radius: 888px 0 0 888px ;
+  border: none;
+  padding: 12px;
+  padding-left: 16px;
+
+  font-size: 24px;
+  padding-right: 30px;
+
+  background-image: linear-gradient(to right, lightblue, skyblue);
+  cursor: pointer;
+
+  color: rgb(0, 63, 63);
+}
+
+
+.blog-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: monospace;
+}
+
+.blog-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  border-bottom: 1px dashed #aaa;
+
+  min-height: 28px;
+}
+
+.date {
+  color: #555;
+}
+
+a.topic {
+  line-height: unset;
+
+  font-weight: bold;
+  cursor: pointer;
+
+  display: inline-block;
+
+  width: 350px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  text-align: center;
+  text-decoration: none;
+
+  color: black;
+}
+
+a.topic:hover {
+  color: brown;
+}
+
+a:visited {
+  color: inherit;
+}
+
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 2px;
+}
+
+.photo video { /* YAYYYYYY */
+  object-fit: contain;
+  background-color: black;
+  object-position: center center;
+  aspect-ratio: 1 / 1;
+}
+
+.photo div {
+  overflow: scroll;
+  max-height: 300px;
+}
+
+.desc {
+  padding: 10px 10px 10px 10px;
+  /* extraaaa padding on bottom */
+  margin-bottom: 10px;
+  margin-right: 10px;
+}
+
+.photo span {
+  font-size: 14px;
+  display: block;
+}
+
+.photo span.sub {
+  font-size: 14px;
+  margin-top: 4px;
+
+  word-break: break-word;
+  height: 40px;
+}
+
+.photo span.head {
+  margin-top: -4px;
+  margin-bottom: 2px;
+}
+
+.date {
+  font-family: courier;
+  background-color: skyblue;
+  margin: auto;
+  color: white;
+  width: fit-content;
+  padding: 0px 20px;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  margin-bottom: 20px;
+}
+
+.book>div {
+  box-sizing: border-box;
+}
+
+.top-nav {
+
+    width: 100%; height: 65px; background-color: white;
+    border-bottom: 1px solid black; z-index: 999999999;
+}
+
+.book, .book-a {
+  /*border: 2px solid lightblue;*/
+  border: 2px solid darkslateblue;
+  height: 650px;
+  width: 1100px;
+
+  display: none;
+  flex-direction: row;
+
+  z-index: 11000;
+  position: relative;
+  
+}
+
+.center {
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#page1 {
+  border-right: 1px dashed skyblue;
+  background: rgb(244, 248, 250);
+}
+
+#page1, #page2 {
+  width: 50%;
+  padding: 20px 40px;
+  z-index: 9;
+
+  overflow: scroll;
+}
+
+#page2 {
+  background: white;
+}
+
+
+.omoributton {
+  z-index: 999;
+  cursor: pointer;
+  position: relative;
+  background: black;
+  color: white;
+  border: none;
+  font-family: sans-serif;
+  cursor: pointer;
+  padding: 5px 8px 4px;
+  margin: 4px;
+
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 4px black;
+}
+
+.omoributton:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 3px white,
+    0 0 0 5px black;
+}
+
+.omoributton:focus-visible {
+  outline-width: 2px;
+}
+
+.squori {
+  width: 45px;
+  height: 45px;
+  font-family: Arial;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+
+.page-index-marker {
+  margin-right: 16px;
+  margin-bottom: 4px;
+  color: black;
+  z-index: 999;
+  font-size: 28px;
+  font-family: omorifont, Arial;
+}
+
+.book-wrapper {
+  position: relative;
+  width: fit-content;
+}
+
+
+.photo img {
+  cursor: zoom-in;
+}
+
+dialog.lightbox {
+  margin: auto;
+  padding: 0;
+  border: none;
+  background: transparent;
+  max-width: none;
+  max-height: none;
+}
+
+dialog.lightbox img {
+  display: block;
+  max-width: 90vw;
+  max-height: 90vh;
+  cursor: zoom-out;
+}
+
+dialog.lightbox::backdrop {
+  background: rgba(0, 0, 0, 0.8);
+}
+
+dialog.lightbox[open],
+dialog.lightbox[open]::backdrop {
+  animation: lightbox-fade 0.2s ease-in;
+}
+
+@keyframes lightbox-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+dialog.lightbox,
+dialog.lightbox:focus,
+dialog.lightbox img {
+  outline: none;
+}
+
+.photo img {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.photo:focus {
+  outline: none;
+}
+
+.footer {
+  background: black;
+  width: 100%;
+  height: 30px;
+}

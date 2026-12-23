@@ -1,0 +1,55 @@
+.palette {
+  display: inline-flex;
+  padding: 2px;
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+
+.well, .swatch {
+  /* the windows thing*/
+  border: 1px solid;
+  border-color: #808080 #fff #ffffff #808080;
+  box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 #dfdfdf77;
+}
+
+.well {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: repeating-conic-gradient(#c0c0c0 0 25%, #fff 0 50%) 0 0 / 4px 4px;
+}
+
+.primary {
+  width: 12px;
+  height: 12px;
+  background: #000;
+  border: 1px solid;
+  border-color: #fff #808080 #808080 #fff;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 12px);
+  grid-auto-rows: 12px;
+}
+
+.swatch { 
+  padding: 0; 
+  cursor: pointer; 
+}
+
+.swatch:focus-visible { 
+  outline: 1px dotted #000; 
+  outline-offset: -3px; 
+}
+
+
+#userpaint { 
+  display: block; 
+  width: 128px;
+  height: 128px;
+  image-rendering: pixelated; 
+  cursor: crosshair; 
+}

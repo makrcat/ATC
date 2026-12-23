@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Title</title>
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="globals.css">
+  <link rel="stylesheet" href="userpaint-select.css">
+  <link rel="stylesheet" href="win.css">
+
+  <link rel="stylesheet" href="https://poempuppy.neocities.org/webring/onionring.css">
+  <script src="https://u.widget.st/ar.js"></script>
+</head>
+
+<body>
+  <!--TODO
+  
+  Congrats you've found my todo list! It's a bit too much pressure having it on the front page,
+  so I just have it in here.
+
+  GENERAL
+  [ ] decide whether I'm using bearblog or having my own blog (zonelets)
+
+  INDEX
+  [ ] userpaint frontend javascript (the selection section)
+  [ ] get widget.st poll
+  [ ] git last commit js
+  [ ] footer
+  [ ] put things in the stuff made section
+  [ ] join more webrings
+  
+  
+  -->
+
+
+
+
+  <div class="userpaint-wrapper">
+    <div class="userpaint-window">
+      <div class="bar">
+        <span>userpaint - untitled</span>
+      </div>
+
+      <div class="userpaint-area-wrapper">
+        <div class="userpaint-area-left">
+          <div class="canvas-border">
+            this doesn't work rn btw
+            <canvas id="userpaint">
+            </canvas>
+          </div>
+
+
+            <div class="palette">
+              <div class="well">
+                <div class="primary" id="primary" role="img" aria-label="current color #000000"></div>
+              </div>
+              <div class="grid" id="grid"></div>
+            </div>
+
+          <button class="winbutton" id="place">Place</button>
+
+
+        </div>
+
+        <div class="userpaint-area-right">
+          There are currently <span class="users">3</span> users online.
+
+          <div style="margin-top: 15px">Cooldown:</div>
+          <div class="countdown">
+            <div class="countdown-bar"></div>
+            <span>8:30</span>
+          </div>
+
+          <div style="margin: 15px 0">Draw some flowers?</div>
+
+          <div>Canvas resets in
+            <span id="reset" class="reset">3 hours and 4 minutes</span>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <div class="userpaint-desc">
+      <div class="bar">
+        <span>userpaint info</span>
+      </div>
+
+      <div class="userpaint-info">
+
+        <b>What is this?</b>
+<br><br>
+This is a pixel canvas that anyone can edit!
+<br><br>
+It’s also sometimes connected to an LED matrix that I have.
+<br><br>
+Inspired by <a class="lb" href="a">Simone's computer light!</a>
+<br><br>
+You can read more about the process of making it, <a class="hp" href="a">here</a>.
+
+
+        
+      </div>
+
+    </div>
+  </div>
+
+  <div class="wrapper">
+
+    <header class="header">
+      <img src="assets/index/headerframe.svg" class="header-frame">
+      <div class="header-inner">
+
+        <canvas id="canvas" style="width: 100%; height: 100%;"></canvas>
+
+      </div>
+
+      <div class="playb">
+        <button id="start">
+          start/stop
+        </button>
+        <button id="reset">
+          reset
+        </button>
+        <button id="mode">
+          mode
+        </button>
+        <button id="light">
+          light
+        </button>
+      </div>
+    </header>
+
+
+    <div class="columns">
+      <div class="column-left">
+
+        <div class="tab-header" style="background-color: var(--primary-hotpink);">
+          the sidelines
+        </div>
+
+        <div class="sidebarclock"></div>
+
+
+        <div style="display: flex; position: relative">
+          <div class="star">
+            site<br>map
+          </div>
+          <div class="sidelabel">shortcuts</div>
+          <div class="navwrap">
+
+
+            <a class="nav" href="about">about</a>
+            <a class="nav">media</a>
+            <a class="nav" href="projects">projects</a>
+            <a class="nav">journal</a>
+            <a class="nav" href="photobook">photobook</a>
+            <a class="nav"></a>
+            <a class="nav"></a>
+            <a class="nav"></a>
+            <a class="nav"></a>
+            <a class="nav"></a>
+            <a class="nav">credits</a>
+            <a class="nav">outlinking</a>
+          </div>
+        </div>
+
+        <div class="tab-header">
+          changelog
+        </div>
+
+        <div class="git">
+          <div id="last-commit">last git commit on:</div>
+          <div id="commit-message">"something"</div>
+        </div>
+
+        <div class="tab-header">
+          poll
+
+        </div>
+
+        <div class="poll">
+          <ws-widget type="polls" iid="35144"></ws-widget>
+        </div>
+
+        <div class="tab-header">
+          fortune
+        </div>
+
+        <div class="fortune" style="white-space: pre-wrap; position: relative">
+          <div id="fortune" class="fortune-text"></div>
+          <button onclick="getRandomFortune()">$ fortune | cowsay <br>-f tux</button>
+        </div>
+
+        <div class="tab-header">
+          random album rec
+        </div>
+
+
+        <div style="padding: 10px">
+
+          <img src="assets/index/panchiko_album_cover.png" width="142px" style="border: 1px solid black;">
+
+          <div class="courier" style="margin-top: 5px;">
+            Random album goes here. TBD
+          </div>
+
+
+        </div>
+
+
+      </div>
+      <div class="column-right">
+
+        <div class="introduction">
+          <div class="content-header-bg"></div>
+          <img src="assets/index/welcome.svg" style="position: absolute; top: 2px; margin-left: 20px;">
+          <!--span-->
+
+
+          <div style="display: flex; gap: 15px; margin: 20px; margin-top: 30px; align-items: flex-start;">
+            <div class="intro-content">
+              Welcome to my home base! 
+              <br><br>I go by chococat4 / Eucatastrophe online. I made this website as an archive to put my thoughts, interests, and projects into, and in the same way to encourage myself to see more kinds of media. 
+              <br><br>
+
+              This website is still in its very early stages, so most pages are imcomplete. I'm trying to be ok with things being imperfect :)
+
+              <br><br>
+              <span class="db bold">This website uses javascript for widgets!</span>
+
+              <br><br>
+              I hope you enjoy your stay ૮꒰˶ ⁠❛   ˕ ⁠❛˶꒱ა
+
+            </div>
+
+            <div class="intro-images">
+              <img src="assets/index/kirby.png">
+              <img src="assets/index/superstar.png">
+            </div>
+          </div>
+
+        </div>
+
+
+
+        <div class="divider">recents</div>
+
+        <div class="recents">
+          <div class="recents-projects-outer">
+            <fieldset class="fieldsets">
+              <legend>project blog</legend>
+
+
+              <!--
+              <div class="proj">
+              
+                <a href="post" class="p">you can put a pixel on an LED matrix</a>
+                <span class="date" id="date">12/3/26</span>
+
+                <div class="ccc">
+                  <img src="assets/index/LEDmatrix.png" width="120px">
+                  <div class="desc">You can click a pixel on the canvas and edit this LED matrix that i have in my room</div>
+                </div>
+
+              </div>
+
+
+
+              <div class="proj">
+                <a href="post" class="p">spinny thing for electricity</a>
+                <span class="date" id="date">11/20/26</span>
+
+                <div class="ccc">
+                  If you spin the bomb-looking item for 20 minutes you can get 3% charge on an iPhone. Great for airport security!
+                </div>
+
+              </div>
+
+
+              -->
+            </fieldset>
+          </div>
+          <div class="recents-text">
+            <b>Making stuff</b>
+            <br><br>
+            So I like making stuff. Here are some pages about that:
+
+            <br><br>
+            <!--<a class="p" href="a">simple AM/FM receiver</a>-->
+            <br>
+
+          </div>
+        </div>
+
+
+
+        <div class="divider">sitewide</div>
+
+        
+        <div class="sitewide">
+
+
+          <div style="display: flex; gap: 8px">
+            <fieldset class="fieldsets" style="width: 294px; height: 207px; margin-left: 0; margin-right: auto">
+              <legend>updates</legend>
+
+              <div class="timeline">
+
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <span>[12/7/26] Added a photos page!</span>
+                      Recycled from my website's older (2025) version. So far just Japan stuff on there.<a class="p" href="photobook.html"> ➔ </a>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">
+                    <span>[12/7/26] Actually make this website</span>
+                    <p>After a bunch of failed designs, this is the first official version! ^_^ I think I'm happy with it. It's kinda like those old websites that go on one side of the screen, except I was also trying to go for a split desktop kind of style so it's on the other side of the screen. I should make an inspiration websites page. And a to-do list.</p>
+                  </div>
+                </div>
+
+                <div class="timeline-item">
+                  <div class="timeline-dot"></div>
+                  <div class="timeline-content">Started typing [12/5/26]</div>
+                </div>
+
+              </div>
+
+
+            </fieldset>
+
+                     
+            <fieldset class="fieldsets"
+              style="width: 120px; height:170px; padding-right: 8px; padding-top: 14px; overflow: scroll">
+              <legend>my button !!</legend>
+
+
+
+
+              <div style="display: flex; flex-direction: column; gap: 10px; align-items: flex-start;">
+                <div style="width: 100%;display: flex; justify-content: center">
+                  <img src="atypicalconnection.gif" class="button">
+                </div>
+
+                <textarea class="link">aeslfkgjlgdmf/gmafd/gkj;glkrejgf/ldkjgxfdnbfxd.gwrkgjpaoigrjwr;gkj</textarea>
+
+                <div style="font-family: 'Courier Prime', courier; line-height: 12px; font-size: 11px;">
+                  I might move files around, so I would recommend you not hotlink.
+                </div>
+              </div>
+
+
+
+
+            </fieldset>
+
+             
+          </div>
+
+        </div>
+
+
+        <div class="divider" style="background-image: url('assets/index/divider-longer.svg')">outlinking</div>
+
+        <div class="webrings">
+
+
+          <div id='apple-webring' data-apple="green">
+            <script type="text/javascript"
+              src="https://poempuppy.neocities.org/webring/onionring-variables.js"></script>
+            <script type="text/javascript" src="https://poempuppy.neocities.org/webring/onionring-widget.js"></script>
+          </div>
+
+
+
+
+        </div>
+
+      </div>
+
+      <div class="column-deco">
+
+      </div>
+    </div>
+
+
+    <div class="footer">
+
+    </div>
+
+
+  </div>
+  <script src="index.js"></script>
+  <script src="fortune.js"></script>
+  <script src="userpaint.js"></script>
+  <script src="header.js"></script>
+</body>
+
+</html>

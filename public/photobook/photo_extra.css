@@ -1,0 +1,11 @@
+body {
+  background: url("assets/photos/background.png")
+}
+
+a img {
+  display: block;
+}
+
+a {
+  display: inline-block;
+}
